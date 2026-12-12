@@ -201,6 +201,7 @@ Panduan instalasi dan akun demo selengkapnya tersedia di [website/PANDUAN.md](we
 ```text
 Smart-Parking/
 ├── .gitignore
+├── LICENSE
 ├── README.md
 ├── docs/
 │   └── wiring-esp32.png
@@ -288,3 +289,9 @@ Smart-Parking/
 </table>
 
 </div>
+
+---
+
+## License
+
+Proyek ini dirilis di bawah [MIT License](LICENSE).
