@@ -115,9 +115,9 @@ sequenceDiagram
 
 ### Hardware Wiring Diagram
 
-![Wiring Diagram ESP32](docs/wiring-esp32.svg)
+![Wiring Diagram ESP32](docs/wiring-esp32.png)
 
-*Figure 4. Wiring hardware ESP32 dengan dual RFID RC522, IR obstacle sensor, servo SG90, LED, dan buzzer ([buka file draw.io](docs/wiring-esp32.drawio)).*
+*Figure 4. Wiring rangkaian ESP32 dengan dual RFID MFRC522, sensor deteksi kendaraan (GPIO 32), servo SG90, LED indikator, dan buzzer.*
 
 | Komponen | GPIO ESP32 |
 | --- | --- |
@@ -210,8 +210,7 @@ Smart-Parking/
 ├── .gitignore
 ├── README.md
 ├── docs/
-│   ├── wiring-esp32.drawio
-│   └── wiring-esp32.svg
+│   └── wiring-esp32.png
 ├── firmware/tult_online/
 │   ├── config.example.h
 │   ├── libraries.txt
