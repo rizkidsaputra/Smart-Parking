@@ -225,12 +225,12 @@ Smart-Parking/
 
 | GitHub | Kontribusi |
 | --- | --- |
-| `rizkidsaputra` | Arsitektur backend Laravel, core `Parking` service, Device REST API & auth middleware, dan firmware ESP32 |
-| `FerdyAthaya` | Web auth, dashboard utama, CRUD data mahasiswa/KTM, riwayat parkir, dan web routes |
-| `alfarizzky` | Modul CRUD area parkir tambahan, slot parkir, dan catatan denda (`WebproController`) |
-| `rilvandio12` | Frontend layout Blade, styling CSS, dan real-time auto-refresh JS (`app.js`) |
-| `noodleayam` | Monitoring perangkat, koreksi transaksi, manual exit + audit log, middleware, dan feature tests |
-| `yuu-js` | Database migrations, `DemoSeeder`, dan panduan operasional (`PANDUAN.md`) |
+| Mohammad Rizki Dwi Saputra `rizkidsaputra` | Arsitektur backend Laravel, core `Parking` service, Device REST API & auth middleware, dan firmware ESP32 |
+| Ferdy Athaya Ramadhan `FerdyAthaya` | Web auth, dashboard utama, CRUD data mahasiswa/KTM, riwayat parkir, dan web routes |
+| Muhammad Rafly Al-Farizky `alfarizzky` | Modul CRUD area parkir tambahan, slot parkir, dan catatan denda (`WebproController`) |
+| Muhammad Rilvandio Febrian`rilvandio12` | Frontend layout Blade, styling CSS, dan real-time auto-refresh JS (`app.js`) |
+| Witness Moses Simanjuntak`noodleayam` | Monitoring perangkat, koreksi transaksi, manual exit + audit log, middleware, dan feature tests |
+| Muhammad Wahyu Firmandana `yuu-js` | Database migrations, `DemoSeeder`, dan panduan operasional (`PANDUAN.md`) |
 
 ---
 
@@ -243,21 +243,21 @@ Smart-Parking/
 <td align="center" width="33%">
 <a href="https://github.com/rizkidsaputra">
 <img src="https://github.com/rizkidsaputra.png" width="100px"/><br/>
-<b>Rizki D. Saputra</b>
+<b>Mohammad Rizki Dwi Saputra</b>
 </a><br/>
 <sub>Lead Backend &amp; IoT Developer</sub>
 </td>
 <td align="center" width="33%">
 <a href="https://github.com/FerdyAthaya">
 <img src="https://github.com/FerdyAthaya.png" width="100px"/><br/>
-<b>FerdyAthaya</b>
+<b>Ferdy Athaya Ramahdhan</b>
 </a><br/>
 <sub>Web Auth &amp; Dashboard Developer</sub>
 </td>
 <td align="center" width="33%">
 <a href="https://github.com/alfarizzky">
 <img src="https://github.com/alfarizzky.png" width="100px"/><br/>
-<b>alfarizzky</b>
+<b>Muhammad Rafly Al-Farizky</b>
 </a><br/>
 <sub>Area, Slot &amp; Fine Developer</sub>
 </td>
@@ -266,21 +266,21 @@ Smart-Parking/
 <td align="center" width="33%">
 <a href="https://github.com/rilvandio12">
 <img src="https://github.com/rilvandio12.png" width="100px"/><br/>
-<b>rilvandio12</b>
+<b>Muhammad Rilvandio Febrian</b>
 </a><br/>
 <sub>Frontend Developer</sub>
 </td>
 <td align="center" width="33%">
 <a href="https://github.com/noodleayam">
 <img src="https://github.com/noodleayam.png" width="100px"/><br/>
-<b>Si-woo</b>
+<b>Witness Moses Simanjuntak</b>
 </a><br/>
 <sub>Device Audit &amp; QA Developer</sub>
 </td>
 <td align="center" width="33%">
 <a href="https://github.com/yuu-js">
 <img src="https://github.com/yuu-js.png" width="100px"/><br/>
-<b>yuu-js</b>
+<b>Muhammad Wahyu Firmandana</b>
 </a><br/>
 <sub>Database &amp; Docs Developer</sub>
 </td>
