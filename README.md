@@ -237,5 +237,62 @@ Smart-Parking/
 | `FerdyAthaya` | Web auth, dashboard utama, CRUD data mahasiswa/KTM, riwayat parkir, dan web routes |
 | `alfarizzky` | Modul CRUD area parkir tambahan, slot parkir, dan catatan denda (`WebproController`) |
 | `rilvandio12` | Frontend layout Blade, styling CSS, dan real-time auto-refresh JS (`app.js`) |
-| `Witt` | Monitoring perangkat, koreksi transaksi, manual exit + audit log, middleware, dan feature tests |
+| `noodleayam` | Monitoring perangkat, koreksi transaksi, manual exit + audit log, middleware, dan feature tests |
 | `yuu-js` | Database migrations, `DemoSeeder`, dan panduan operasional (`PANDUAN.md`) |
+
+---
+
+## Authors
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center" width="33%">
+<a href="https://github.com/rizkidsaputra">
+<img src="https://github.com/rizkidsaputra.png" width="100px"/><br/>
+<b>Rizki D. Saputra</b>
+</a><br/>
+<sub>Lead Backend &amp; IoT Developer</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://github.com/FerdyAthaya">
+<img src="https://github.com/FerdyAthaya.png" width="100px"/><br/>
+<b>FerdyAthaya</b>
+</a><br/>
+<sub>Web Auth &amp; Dashboard Developer</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://github.com/alfarizzky">
+<img src="https://github.com/alfarizzky.png" width="100px"/><br/>
+<b>alfarizzky</b>
+</a><br/>
+<sub>Area, Slot &amp; Fine Developer</sub>
+</td>
+</tr>
+<tr>
+<td align="center" width="33%">
+<a href="https://github.com/rilvandio12">
+<img src="https://github.com/rilvandio12.png" width="100px"/><br/>
+<b>rilvandio12</b>
+</a><br/>
+<sub>Frontend Developer</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://github.com/noodleayam">
+<img src="https://github.com/noodleayam.png" width="100px"/><br/>
+<b>Si-woo</b>
+</a><br/>
+<sub>Device Audit &amp; QA Developer</sub>
+</td>
+<td align="center" width="33%">
+<a href="https://github.com/yuu-js">
+<img src="https://github.com/yuu-js.png" width="100px"/><br/>
+<b>yuu-js</b>
+</a><br/>
+<sub>Database &amp; Docs Developer</sub>
+</td>
+</tr>
+</table>
+
+</div>
