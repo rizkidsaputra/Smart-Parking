@@ -149,41 +149,34 @@ Semua *request* memakai method `POST` dengan header `Authorization: Bearer <IOT_
 - **Website:** PHP `>= 8.2` (`mbstring`, `xml`, `curl`, `zip`, `sqlite3` atau `pdo_mysql`) dan Composer 2. Node.js tidak wajib karena aset CSS/JS sudah tersedia di `website/public/assets/`.
 - **Firmware ESP32:** Arduino IDE dengan board ESP32 serta library `MFRC522`, `ESP32Servo`, dan `ArduinoJson` (v7).
 
-### Menjalankan Website Laravel (Linux / Lokal)
+### Menjalankan Website Laravel
 
-1. Pasang dependensi sistem (contoh Linux Mint / Ubuntu):
-   ```bash
-   sudo apt update
-   sudo apt install unzip composer php-cli php-mbstring php-xml php-curl php-zip php-sqlite3
-   ```
-
-2. Masuk ke folder `website`, siapkan `.env`, database SQLite, dan jalankan migrasi:
+1. Masuk ke folder `website/`, salin `.env.example` menjadi `.env`, dan buat file kosong `database/database.sqlite` (jika menggunakan SQLite).
+2. Install dependency dan siapkan database:
    ```bash
    cd website
-   cp -n .env.example .env
-   touch database/database.sqlite
    composer install --no-interaction
    php artisan key:generate
    php artisan migrate
    ```
 
-3. Isi `IOT_DEVICE_TOKEN` di `website/.env` dengan string acak, misalnya lewat:
+3. Isi `IOT_DEVICE_TOKEN` di `website/.env` dengan token acak, misalnya lewat:
    ```bash
-   php -r 'echo bin2hex(random_bytes(32)), PHP_EOL;'
+   php -r "echo bin2hex(random_bytes(32)), PHP_EOL;"
    ```
 
-4. *(Opsional)* Buat akun demo lokal (`admin@myparkir.test` & `mahasiswa@myparkir.test`) atau buat akun admin sendiri:
+4. *(Opsional)* Buat akun demo (`admin@myparkir.test` & `mahasiswa@myparkir.test`) atau buat akun admin sendiri:
    ```bash
    php artisan db:seed --class=DemoSeeder
    # atau buat admin manual:
    php artisan parking:admin
    ```
 
-5. Jalankan server lokal:
+5. Jalankan local server:
    ```bash
    php artisan serve
    ```
-   Buka `http://127.0.0.1:8000`. Jika ingin diakses oleh ESP32 dalam satu jaringan Wi-Fi, jalankan `php artisan serve --host=0.0.0.0 --port=8000` dan gunakan IP laptop (`hostname -I`).
+   Buka `http://127.0.0.1:8000`. Jika ingin diakses perangkat ESP32 dalam satu jaringan Wi-Fi, jalankan `php artisan serve --host=0.0.0.0 --port=8000` dan gunakan IP lokal perangkat server.
 
 ### Menjalankan Automated Tests
 
@@ -196,10 +189,10 @@ php artisan test
 ### Setup Firmware ESP32 (Opsional)
 
 1. Buka `firmware/tult_online/`, lalu salin `config.example.h` menjadi `config.h`.
-2. Isi `WIFI_SSID`, `WIFI_PASSWORD`, `API_BASE` (`http://<IP_LAPTOP>:8000/api/device`), dan `DEVICE_TOKEN` (samakan dengan `IOT_DEVICE_TOKEN`).
+2. Isi `WIFI_SSID`, `WIFI_PASSWORD`, `API_BASE` (`http://<LOCAL_IP>:8000/api/device`), dan `DEVICE_TOKEN` (samakan dengan `IOT_DEVICE_TOKEN`).
 3. Upload `tult_online.ino` ke ESP32 dan pantau log melalui Serial Monitor (`115200` baud).
 
-Panduan operasional lengkap untuk Windows, Linux Mint, dan akun demo tersedia di [website/PANDUAN.md](website/PANDUAN.md).
+Panduan instalasi dan akun demo selengkapnya tersedia di [website/PANDUAN.md](website/PANDUAN.md).
 
 ---
 
