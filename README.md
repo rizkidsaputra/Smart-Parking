@@ -1,62 +1,61 @@
 # MyParkir TULT
 
-Aplikasi web manajemen dan monitoring parkir **TULT** berbasis **Laravel 12** yang terintegrasi dengan gerbang IoT **ESP32** (pembaca RFID KTM dan sensor halangan IR) serta pengiriman statistik berkala ke **ThingSpeak**.
+Aplikasi web monitoring dan manajemen parkir **TULT** berbasis **Laravel 12** yang terhubung langsung dengan gerbang IoT **ESP32** (RFID KTM + sensor halangan IR). Seluruh pantauan slot tersedia, status perangkat, hingga aktivitas keluar-masuk dapat dilihat secara *real-time* langsung melalui dashboard website.
 
-Kapasitas awal area TULT adalah **500 kendaraan** dengan zona waktu aplikasi `Asia/Jakarta`.
+Kapasitas awal area TULT adalah **500 slot** dengan timezone `Asia/Jakarta`.
 
 ---
 
 ## 1. Fitur Aplikasi Web
 
-Aplikasi web memisahkan hak akses menjadi tiga peran utama: **Publik**, **Mahasiswa**, dan **Admin**.
+Aplikasi menerapkan *role-based access* yang terbagi untuk **Public**, **Student**, dan **Admin**.
 
-### Akses Publik (Tanpa Login)
-- **Informasi Area Parkir (`/area-parkir`):** Menampilkan jumlah kendaraan aktif dan sisa slot TULT secara langsung, beserta daftar area parkir tambahan dan ketersediaan slotnya.
+### Public (Tanpa Login)
+- **Info Ketersediaan Parkir (`/area-parkir`):** Menampilkan jumlah slot tersedia, terisi, kapasitas TULT dari gerbang IoT, serta ketersediaan area parkir tambahan dan daftar slotnya.
 
-### Mahasiswa
-- **Dashboard Pribadi (`/`):** Melihat ringkasan okupansi TULT dan status sesi parkir aktif milik sendiri.
-- **Notifikasi Parkir Malam:** Muncul otomatis di dashboard apabila kendaraan masih tercatat parkir melewati pukul **22.00 WIB**, dan dapat ditandai sudah dibaca.
-- **Riwayat Parkir (`/riwayat`):** Melihat daftar riwayat waktu masuk dan keluar pribadi dengan filter pencarian dan tanggal.
-- **Catatan Denda (`/denda`):** Melihat daftar denda pribadi yang dicatat oleh admin.
+### Student (Mahasiswa)
+- **Real-Time Dashboard (`/`):** Menampilkan ketersediaan slot TULT yang melakukan *auto-refresh* setiap **10 detik** lewat endpoint `/status` (plus pembaruan panel kendaraan dan notifikasi setiap **30 detik**), beserta status sesi parkir aktif pribadi.
+- **Night Parking Notification:** Muncul otomatis di dashboard jika kendaraan masih tercatat parkir lewat pukul **22.00 WIB**, dengan tombol untuk menandai sudah dibaca.
+- **Parking History (`/riwayat`):** Melihat riwayat jam masuk dan keluar pribadi lengkap dengan fitur search dan filter tanggal.
+- **Fine Records (`/denda`):** Melihat catatan denda pribadi yang diinput oleh admin.
 
 ### Admin
-- **Manajemen Mahasiswa & KTM (`/mahasiswa`):** Menambah dan memperbarui data akun mahasiswa, NIM, UID kartu RFID KTM, nomor plat, jenis kendaraan, serta status aktif/nonaktif akun.
-- **Pengaturan Kapasitas (`/pengaturan`):** Mengubah kapasitas maksimal parkir TULT dengan validasi terhadap jumlah kendaraan dan reservasi aktif.
-- **Manajemen Area & Slot Tambahan (`/kelola-area`):** CRUD area parkir di luar TULT beserta slot parkir di dalamnya.
-- **Manajemen Denda (`/denda`):** Mencatat, mengubah, dan menghapus data denda parkir mahasiswa.
-- **Monitoring Perangkat & Audit (`/perangkat`):** Memantau status online ESP32, melihat log transaksi gerbang, melakukan koreksi transaksi bermasalah (`resolve`), serta mencatat keluar manual (`manual_exit`) yang tersimpan ke log audit.
+- **Student & KTM Management (`/mahasiswa`):** CRUD data mahasiswa, NIM, UID kartu RFID KTM, nomor plat, jenis kendaraan, serta status aktif/nonaktif akun.
+- **Capacity Settings (`/pengaturan`):** Mengatur kapasitas maksimal TULT dengan validasi agar tidak lebih kecil dari jumlah kendaraan dan reservasi aktif.
+- **Extra Area & Slot Management (`/kelola-area`):** CRUD area parkir tambahan beserta label dan status isi masing-masing slot.
+- **Fine Management (`/denda`):** CRUD catatan denda mahasiswa.
+- **Device Monitoring & Audit Log (`/perangkat`):** Memantau status *online/offline* ESP32, melihat log transaksi gerbang, melakukan koreksi transaksi bermasalah (`resolve`), dan mencatat keluar manual (`manual_exit`) yang tersimpan ke *audit log*.
 
 ### Daftar Route Web Utama
 
 | Route | Akses | Fungsi |
 | --- | --- | --- |
-| `/area-parkir` | Publik | Ringkasan slot TULT dan area tambahan |
-| `/login` | Tamu | Halaman masuk akun |
-| `/` | Login | Dashboard statistik dan status parkir |
-| `/riwayat` | Login | Riwayat sesi masuk dan keluar |
-| `/denda` | Login | Lihat denda (Admin dapat kelola) |
-| `/mahasiswa` | Admin | Kelola akun mahasiswa dan UID KTM |
+| `/area-parkir` | Public | Ringkasan slot TULT dan area tambahan |
+| `/login` | Guest | Halaman login akun |
+| `/` | Auth | Real-time dashboard dan status parkir |
+| `/riwayat` | Auth | Riwayat sesi masuk dan keluar |
+| `/denda` | Auth | Lihat denda (Admin dapat kelola) |
+| `/mahasiswa` | Admin | Kelola mahasiswa dan UID KTM |
 | `/kelola-area` | Admin | Kelola area parkir dan slot |
-| `/perangkat` | Admin | Pantau ESP32, koreksi, dan audit |
+| `/perangkat` | Admin | Monitor ESP32, koreksi, dan audit |
 
 ---
 
-## 2. Arsitektur Sistem dan Database
+## 2. Arsitektur Sistem & Database
 
-### Arsitektur Sistem
+### System Architecture
 
 ```mermaid
-flowchart LR
-    U[Browser Publik Mahasiswa Admin] --> W[Aplikasi Web Laravel 12]
-    E[ESP32 RFID dan Sensor IR] --> A[REST API Perangkat]
+graph LR
+    U["Browser Public Student Admin"] --> W["Web App Laravel 12"]
+    E["ESP32 Gate RFID IR Servo"] --> A["Device REST API"]
     A --> W
-    W --> D[(Database SQLite atau MySQL)]
-    W --> T[ThingSpeak Cloud]
+    W --> D["Database SQLite or MySQL"]
 ```
 
-*Figure 1. Alur integrasi aplikasi web Laravel 12, gerbang IoT ESP32, database, dan ThingSpeak.*
+*Figure 1. Arsitektur integrasi aplikasi web Laravel 12, gerbang IoT ESP32, dan database.*
 
-### Relasi Basis Data
+### Database ERD
 
 ```mermaid
 erDiagram
@@ -69,23 +68,25 @@ erDiagram
     parking_areas ||--o{ parking_slots : berisi
 ```
 
-*Figure 2. Relasi antar tabel domain pada database MyParkir TULT.*
+*Figure 2. Entity Relationship Diagram (ERD) pada database MyParkir TULT.*
 
 **Ringkasan 9 Tabel Domain:**
-- **`users`**: Data akun `admin`/`student`, `nim`, `uid` KTM, `plate`, `vehicle`, dan status `enabled`.
-- **`parking_settings`**: Konfigurasi `capacity` TULT (default `500`) dan waktu kontak terakhir perangkat (`last_seen_at`).
-- **`gate_transactions`**: Tiket transaksi gerbang berformat UUID (`pending`, `confirmed`, `cancelled`, `expired`) berumur 15 detik.
-- **`parking_sessions`**: Catatan kunjungan parkir (`entered_at`, `exited_at`, serta snapshot plat dan UID saat masuk).
+- **`users`**: Akun `admin`/`student`, `nim`, `uid` KTM, `plate`, `vehicle`, dan status `enabled`.
+- **`parking_settings`**: Pengaturan `capacity` TULT (default `500`) dan `last_seen_at` perangkat IoT.
+- **`gate_transactions`**: Tiket transaksi gerbang berbasis UUID (`pending`, `confirmed`, `cancelled`, `expired`) berumur 15 detik.
+- **`parking_sessions`**: Log sesi parkir (`entered_at`, `exited_at`, serta snapshot plat dan UID saat masuk).
 - **`parking_notices`**: Notifikasi kendaraan melewati pukul `22.00` WIB (unik per sesi dan tanggal malam).
-- **`parking_audits`**: Jejak audit admin untuk aksi koreksi transaksi (`resolve_passed`/`resolve_cancelled`) dan keluar manual (`manual_exit`).
-- **`parking_areas` & `parking_slots`**: Data area parkir tambahan non-IoT beserta label dan status isi setiap slot.
+- **`parking_audits`**: *Audit log* admin untuk koreksi transaksi (`resolve_passed`/`resolve_cancelled`) dan keluar manual (`manual_exit`).
+- **`parking_areas` & `parking_slots`**: Data area parkir tambahan beserta label dan status isi setiap slot.
 - **`parking_fines`**: Catatan denda mahasiswa (`amount`, `reason`, `issued_on`).
 
 ---
 
-## 3. Integrasi IoT (ESP32, API, dan ThingSpeak)
+## 3. Integrasi IoT (ESP32, Wiring & API)
 
-Agar jumlah kendaraan selalu akurat, gerbang tidak langsung mencatat masuk/keluar saat kartu ditempel. Server menerbitkan tiket `pending` terlebih dahulu, lalu sesi baru berubah setelah sensor IR memastikan kendaraan benar-benar melintas. Jika koneksi terputus saat melapor, ESP32 menyimpan status transaksi di memori *flash* (`Preferences`) untuk dikirim ulang otomatis.
+Supaya data okupansi tetap akurat, gerbang memakai alur dua tahap: tap KTM hanya membuat tiket `pending` (`/authorize`), lalu sesi masuk/keluar baru tercatat setelah sensor IR mendeteksi kendaraan benar-benar lewat (`/confirm`). Jika Wi-Fi terputus saat melapor, ESP32 menyimpan status transaksi ke *non-volatile memory* (`Preferences`) dan mengirim ulang otomatis begitu koneksi kembali normal.
+
+### Gate Transaction Flow
 
 ```mermaid
 sequenceDiagram
@@ -110,46 +111,42 @@ sequenceDiagram
     end
 ```
 
-*Figure 3. Alur komunikasi dua tahap antara gerbang ESP32 dan server Laravel.*
+*Figure 3. Sequence diagram transaksi gerbang dua tahap antara ESP32 dan backend Laravel.*
 
-### Endpoint API Perangkat
+### Hardware Wiring Diagram
 
-Semua request memakai metode `POST` dengan header `Authorization: Bearer <IOT_DEVICE_TOKEN>` dan `Accept: application/json` (batas `throttle:120,1`).
+![Wiring Diagram ESP32](docs/wiring-esp32.svg)
 
-| Endpoint | Fungsi |
-| --- | --- |
-| `/api/device/heartbeat` | Menandai perangkat ESP32 aktif (`last_seen_at`) |
-| `/api/device/authorize` | Cek KTM, sesi, dan kapasitas lalu buat tiket `pending` |
-| `/api/device/confirm` | Konfirmasi lintasan (`passed`) atau batal (`cancelled`) |
-
-### Pemetaan Pin ESP32
+*Figure 4. Wiring hardware ESP32 dengan dual RFID RC522, IR obstacle sensor, servo SG90, LED, dan buzzer ([buka file draw.io](docs/wiring-esp32.drawio)).*
 
 | Komponen | GPIO ESP32 |
 | --- | --- |
 | SPI (`SCK` / `MISO` / `MOSI`) | `18` / `19` / `23` |
 | RFID Reader Masuk / Keluar (`CS`) | `5` / `17` |
 | RFID Reset (`RST`) | `22` |
-| Sensor Obstacle IR (Active LOW) | `32` |
+| IR Obstacle Sensor (Active LOW) | `32` |
 | Servo Palang (PWM) | `25` |
 | Buzzer | `14` |
 | LED Hijau / Merah | `26` / `27` |
 
-*Catatan hardware:* Modul RC522 menggunakan `3.3V`, sedangkan servo SG90 fisik disarankan menggunakan catu daya `5V` terpisah dengan *ground* (`GND`) tersambung bersama ESP32.
+*Catatan hardware:* Modul RC522 memakai `3.3V`, sedangkan servo SG90 fisik wajib memakai *external 5V power supply* dengan *common GND* tersambung ke ESP32.
 
-### Sinkronisasi ThingSpeak (Opsional)
+### Device REST API
 
-Command `php artisan parking:thingspeak` (atau otomatis tiap menit lewat scheduler) mengirim 4 statistik TULT ke ThingSpeak:
-- `field1`: Kendaraan sedang parkir (`occupied`)
-- `field2`: Slot tersedia (`available`)
-- `field3`: Masuk hari ini (`entries`)
-- `field4`: Keluar hari ini (`exits`)
+Semua *request* memakai method `POST` dengan header `Authorization: Bearer <IOT_DEVICE_TOKEN>` dan `Accept: application/json` (*rate limit* `throttle:120,1`).
+
+| Endpoint | Fungsi |
+| --- | --- |
+| `/api/device/heartbeat` | Update `last_seen_at` status online ESP32 |
+| `/api/device/authorize` | Validasi KTM, sesi, kapasitas dan buat tiket `pending` |
+| `/api/device/confirm` | Konfirmasi lintasan (`passed`) atau batal (`cancelled`) |
 
 ---
 
 ## 4. Cara Menjalankan Aplikasi
 
 ### Kebutuhan Sistem
-- **Website:** PHP `>= 8.2` (`mbstring`, `xml`, `curl`, `zip`, `sqlite3` atau `pdo_mysql`) dan Composer 2. Node.js tidak wajib karena aset CSS/JS sudah tersedia lokal di `website/public/assets/`.
+- **Website:** PHP `>= 8.2` (`mbstring`, `xml`, `curl`, `zip`, `sqlite3` atau `pdo_mysql`) dan Composer 2. Node.js tidak wajib karena aset CSS/JS sudah tersedia di `website/public/assets/`.
 - **Firmware ESP32:** Arduino IDE dengan board ESP32 serta library `MFRC522`, `ESP32Servo`, dan `ArduinoJson` (v7).
 
 ### Menjalankan Website Laravel (Linux / Lokal)
@@ -182,37 +179,39 @@ Command `php artisan parking:thingspeak` (atau otomatis tiap menit lewat schedul
    php artisan parking:admin
    ```
 
-5. Jalankan server Laravel:
+5. Jalankan server lokal:
    ```bash
    php artisan serve
    ```
-   Buka `http://127.0.0.1:8000`. Jika ingin diakses oleh ESP32 dalam satu Wi-Fi, jalankan `php artisan serve --host=0.0.0.0 --port=8000` dan gunakan IP laptop (`hostname -I`).
+   Buka `http://127.0.0.1:8000`. Jika ingin diakses oleh ESP32 dalam satu jaringan Wi-Fi, jalankan `php artisan serve --host=0.0.0.0 --port=8000` dan gunakan IP laptop (`hostname -I`).
 
-### Pengujian Backend
+### Menjalankan Automated Tests
 
-Jalankan seluruh *automated test* dari folder `website/` (memakai SQLite `:memory:` sehingga tidak merusak database lokal):
+Jalankan seluruh *feature tests* dari folder `website/` (memakai SQLite `:memory:` sehingga tidak mengubah database lokal):
 
 ```bash
 php artisan test
 ```
 
-### Setup Firmware ESP32 & ThingSpeak (Opsional)
+### Setup Firmware ESP32 (Opsional)
 
-1. Buka `firmware/tult_online/`, salin `config.example.h` menjadi `config.h`.
+1. Buka `firmware/tult_online/`, lalu salin `config.example.h` menjadi `config.h`.
 2. Isi `WIFI_SSID`, `WIFI_PASSWORD`, `API_BASE` (`http://<IP_LAPTOP>:8000/api/device`), dan `DEVICE_TOKEN` (samakan dengan `IOT_DEVICE_TOKEN`).
-3. Upload `tult_online.ino` ke ESP32 dan buka Serial Monitor (`115200` baud).
-4. Untuk ThingSpeak, isi `THINGSPEAK_WRITE_API_KEY` di `website/.env`, lalu jalankan `php artisan parking:thingspeak` atau `php artisan schedule:work`.
+3. Upload `tult_online.ino` ke ESP32 dan pantau log melalui Serial Monitor (`115200` baud).
 
-Panduan operasional lengkap untuk Windows, Linux Mint, dan detail demo tersedia di [website/PANDUAN.md](website/PANDUAN.md).
+Panduan operasional lengkap untuk Windows, Linux Mint, dan akun demo tersedia di [website/PANDUAN.md](website/PANDUAN.md).
 
 ---
 
-## 5. Struktur Repository dan Tim Pengembang
+## 5. Struktur Repository & Tim Pengembang
 
 ```text
 Smart-Parking/
 ├── .gitignore
 ├── README.md
+├── docs/
+│   ├── wiring-esp32.drawio
+│   └── wiring-esp32.svg
 ├── firmware/tult_online/
 │   ├── config.example.h
 │   ├── libraries.txt
@@ -225,16 +224,18 @@ Smart-Parking/
     ├── database/migrations/    (Skema tabel parkir, audit, area, slot, denda)
     ├── database/seeders/       (DemoSeeder.php)
     ├── public/assets/          (CSS & JS lokal)
-    ├── resources/views/        (Tampilan Blade)
+    ├── resources/views/        (Blade templates)
     ├── routes/                 (web.php, api.php, console.php)
-    └── tests/Feature/          (ParkingTest, WebproParkingTest, ThingSpeakTest)
+    └── tests/Feature/          (Feature tests)
 ```
+
+### Kontribusi Tim
 
 | GitHub | Kontribusi |
 | --- | --- |
-| `rizkidsaputra` | Firmware ESP32, core service parkir, API perangkat, & ThingSpeak |
-| `rilvandio12` | Frontend layout, tampilan awal, & aset CSS/JS lokal |
-| `alfarizzky` | Modul area parkir tambahan, slot, & denda |
-| `FerdyAthaya` | Autentikasi, dashboard, manajemen mahasiswa, & riwayat |
-| `Witt` | Monitoring perangkat, audit, middleware, & test parkir |
-| `yuu-js` | Skema migrasi database, seeder demo, & `PANDUAN.md` |
+| `rizkidsaputra` | Arsitektur backend Laravel, core `Parking` service, Device REST API & auth middleware, dan firmware ESP32 |
+| `FerdyAthaya` | Web auth, dashboard utama, CRUD data mahasiswa/KTM, riwayat parkir, dan web routes |
+| `alfarizzky` | Modul CRUD area parkir tambahan, slot parkir, dan catatan denda (`WebproController`) |
+| `rilvandio12` | Frontend layout Blade, styling CSS, dan real-time auto-refresh JS (`app.js`) |
+| `Witt` | Monitoring perangkat, koreksi transaksi, manual exit + audit log, middleware, dan feature tests |
+| `yuu-js` | Database migrations, `DemoSeeder`, dan panduan operasional (`PANDUAN.md`) |

@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net" modified="2026-12-12T18:45:00.000Z" agent="MyParkir-TULT" version="24.7.17" type="device">
+  <diagram id="esp32-wiring" name="ESP32 Gate Wiring">
+    <mxGraphModel dx="1100" dy="660" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="960" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="MyParkir TULT — ESP32 Gate Hardware Wiring (tult_online)" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;fontStyle=1;fontColor=#1e293b;" vertex="1" parent="1">
+          <mxGeometry x="230" y="15" width="500" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="esp32" value="&lt;b&gt;ESP32 DevKit V1&lt;/b&gt;&lt;br&gt;&lt;br&gt;SPI: SCK=18 | MISO=19 | MOSI=23&lt;br&gt;RST=22 | CS_IN=5 | CS_OUT=17&lt;br&gt;IR=32 (INPUT_PULLUP) | SERVO=25&lt;br&gt;BUZZER=14 | GREEN=26 | RED=27&lt;br&gt;Power: 3.3V &amp; GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=2;fontColor=#0f172a;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="340" y="150" width="280" height="230" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rfid_in" value="&lt;b&gt;RFID RC522 (Entry Gate)&lt;/b&gt;&lt;br&gt;SDA/CS: GPIO 5 | RST: GPIO 22&lt;br&gt;SCK/MISO/MOSI: 18/19/23&lt;br&gt;VCC: 3.3V | GND: GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=1.5;fontColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="75" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="rfid_out" value="&lt;b&gt;RFID RC522 (Exit Gate)&lt;/b&gt;&lt;br&gt;SDA/CS: GPIO 17 | RST: GPIO 22&lt;br&gt;SCK/MISO/MOSI: 18/19/23&lt;br&gt;VCC: 3.3V | GND: GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=1.5;fontColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="205" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ir" value="&lt;b&gt;IR Obstacle Sensor&lt;/b&gt;&lt;br&gt;Logic: Active LOW&lt;br&gt;OUT: GPIO 32 (INPUT_PULLUP)&lt;br&gt;VCC: 3.3V | GND: GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef9c3;strokeColor=#ca8a04;strokeWidth=1.5;fontColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="30" y="340" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="servo" value="&lt;b&gt;Servo SG90 (Gate Barrier)&lt;/b&gt;&lt;br&gt;PWM (50 Hz): GPIO 25&lt;br&gt;VCC: External 5V PSU&lt;br&gt;GND: Common GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffedd5;strokeColor=#ea580c;strokeWidth=1.5;fontColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="75" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="psu5v" value="&lt;b&gt;External 5V Power Supply&lt;/b&gt;&lt;br&gt;+5V -&gt; Servo VCC&lt;br&gt;GND -&gt; Common GND (ke ESP32)&lt;br&gt;&lt;font color=&quot;#b91c1c&quot;&gt;Jangan catu Servo dari 3.3V ESP32!&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fee2e2;strokeColor=#dc2626;strokeWidth=1.5;fontColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="195" width="230" height="90" as="geometry" />
+        </mxCell>
+
+        <mxCell id="leds" value="&lt;b&gt;Indicator LEDs (220 Ohm)&lt;/b&gt;&lt;br&gt;Green LED: GPIO 26 -&gt; R220 -&gt; GND&lt;br&gt;Red LED: GPIO 27 -&gt; R220 -&gt; GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f3e8ff;strokeColor=#9333ea;strokeWidth=1.5;fontColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="315" width="230" height="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="buzzer" value="&lt;b&gt;Active/Passive Buzzer&lt;/b&gt;&lt;br&gt;Signal (+): GPIO 14 | (-): GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#475569;strokeWidth=1.5;fontColor=#0f172a;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="700" y="415" width="230" height="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="w_in" value="CS=5, SPI, RST=22, 3.3V" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="rfid_in" target="esp32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_out" value="CS=17, SPI, RST=22, 3.3V" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#2563eb;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="rfid_out" target="esp32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_ir" value="OUT -&gt; GPIO 32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ca8a04;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="ir" target="esp32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_srv" value="PWM GPIO 25" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#ea580c;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="esp32" target="servo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_psu_srv" value="+5V &amp; GND" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#dc2626;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="psu5v" target="servo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_gnd" value="Common GND" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#334155;strokeWidth=2;dashed=1;fontSize=10;" edge="1" parent="1" source="psu5v" target="esp32">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_led" value="GPIO 26 &amp; 27" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#9333ea;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="esp32" target="leds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="w_buz" value="GPIO 14" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#475569;strokeWidth=2;fontSize=10;" edge="1" parent="1" source="esp32" target="buzzer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
