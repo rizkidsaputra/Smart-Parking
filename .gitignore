@@ -1,0 +1,12 @@
+# Konfigurasi sensitif firmware ESP32
+firmware/tult_online/config.h
+
+# Data lokal dan log runtime
+website/database/*.sqlite
+website/database/*.sqlite-*
+website/storage/logs/*
+!website/storage/logs/.gitignore
+
+# File sementara sistem operasi & editor
+.DS_Store
+Thumbs.db
